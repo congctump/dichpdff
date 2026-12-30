@@ -292,7 +292,7 @@ export function AiSettingsModal({
               <p className="text-xs text-slate-500 leading-relaxed">
                 {capabilities?.geminiConfigured
                   ? 'Kết nối Gemini đã sẵn sàng qua máy chủ.'
-                  : 'Chưa phát hiện khóa GEMINI_API_KEY trên máy chủ. Vui lòng thiết lập trong Settings > Secrets.'}
+                  : 'Chưa phát hiện khóa GEMINI_API_KEY trên máy chủ. Vui lòng thiết lập trong biến môi trường máy chủ.'}
               </p>
             </div>
           ) : (
@@ -398,8 +398,8 @@ export function AiSettingsModal({
 
               <p className="text-xs text-slate-500 leading-relaxed">
                 {capabilities?.customKeyConfigured
-                  ? 'API Key đã được lưu an toàn trên máy chủ (CUSTOM_AI_API_KEY) và tự động gửi kèm. URL & Model Name sẽ được lưu lại trong ứng dụng khi bạn bấm "Lưu cấu hình".'
-                  : 'Để bảo mật, API Key được lưu trong Settings > Secrets trên máy chủ (tên biến CUSTOM_AI_API_KEY; có thể thêm CUSTOM_AI_API_URL và CUSTOM_AI_MODEL_NAME để dùng mặc định).'}
+                  ? 'API Key đã được lưu an toàn trên máy chủ (CUSTOM_AI_API_KEY) và tự động gửi kèm. URL & Model Name sẽ được lưu lại khi bạn bấm "Lưu cấu hình".'
+                  : 'Để bảo mật, API Key không nhập trên trình duyệt mà đặt trong biến môi trường máy chủ CUSTOM_AI_API_KEY (Vercel → Environment Variables hoặc AI Studio → Settings > Secrets).'}
               </p>
             </div>
           )}
