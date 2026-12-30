@@ -1,0 +1,6 @@
+{
+  "name": "Dịch PDF AI",
+  "description": "Ứng dụng web dịch trực quan từng trang tài liệu PDF sang tiếng Việt bằng AI với tùy chọn API URL, Model Name và xuất file dịch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
