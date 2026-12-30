@@ -868,6 +868,10 @@ export async function readJsonBody(
     if (typeof req.body === 'string') {
       return req.body.trim() ? JSON.parse(req.body) : {};
     }
+    if (Buffer.isBuffer(req.body)) {
+      const text = req.body.toString('utf8').trim();
+      return text ? JSON.parse(text) : {};
+    }
     return req.body;
   }
 

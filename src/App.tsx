@@ -514,7 +514,14 @@ export default function App() {
       );
 
       try {
-        const rendered = await renderPageToDataUrl(pdfDoc, pageNumber, 1200, 'image/jpeg', 0.8);
+        let rendered = await renderPageToDataUrl(pdfDoc, pageNumber, 1200, 'image/jpeg', 0.8, 1800);
+        // Keep payload comfortably under Vercel Serverless 4.5 MB request body limit
+        if (rendered.base64.length > 2_800_000) {
+          rendered = await renderPageToDataUrl(pdfDoc, pageNumber, 960, 'image/jpeg', 0.62, 1500);
+        }
+        if (rendered.base64.length > 3_100_000) {
+          rendered = await renderPageToDataUrl(pdfDoc, pageNumber, 760, 'image/jpeg', 0.5, 1200);
+        }
         const extractedText = aiSettings.includeTextLayer
           ? await extractPageText(pdfDoc, pageNumber)
           : '';
@@ -548,9 +555,15 @@ export default function App() {
         }
 
         if (!response.ok || !payload) {
-          throw new Error(
-            payload?.error || `Máy chủ phản hồi lỗi (${response.status}). Vui lòng thử lại.`
-          );
+          const fallbackMessage =
+            response.status === 413
+              ? 'Ảnh trang PDF quá lớn vượt giới hạn 4.5 MB của Vercel (HTTP 413). Vui lòng thử lại hoặc nén file PDF.'
+              : response.status === 404
+                ? 'Không tìm thấy endpoint máy chủ /api/translate-page (HTTP 404). Hãy đảm bảo đã push thư mục api/, lib/ và vercel.json lên Vercel.'
+                : response.status === 504
+                  ? 'Yêu cầu dịch quá thời gian chờ trên máy chủ (HTTP 504). Vui lòng thử lại hoặc chọn model nhanh hơn.'
+                  : `Máy chủ phản hồi lỗi (${response.status}). Vui lòng thử lại.`;
+          throw new Error(payload?.error || fallbackMessage);
         }
 
         const sectionsWithImages = await cropImageRegionsFromPage(

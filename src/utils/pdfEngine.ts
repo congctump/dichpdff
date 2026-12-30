@@ -74,11 +74,14 @@ export async function renderPageToDataUrl(
   pageNumber: number,
   targetMaxWidth = 1400,
   format: 'image/jpeg' | 'image/png' = 'image/jpeg',
-  quality = 0.88
+  quality = 0.88,
+  targetMaxHeight = 2000
 ): Promise<{ dataUrl: string; base64: string; width: number; height: number }> {
   const page = await doc.getPage(pageNumber);
   const baseViewport = page.getViewport({ scale: 1 });
-  const scale = Math.max(1, Math.min(2.6, targetMaxWidth / baseViewport.width));
+  const widthScale = targetMaxWidth / Math.max(1, baseViewport.width);
+  const heightScale = targetMaxHeight / Math.max(1, baseViewport.height);
+  const scale = Math.max(0.5, Math.min(2.6, widthScale, heightScale));
   const viewport = page.getViewport({ scale });
 
   const canvas = document.createElement('canvas');
